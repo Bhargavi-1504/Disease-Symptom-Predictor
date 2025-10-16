@@ -11,19 +11,13 @@ import pandas as pd
 import streamlit as st
 from utils import load_artifacts, symptoms_to_vector, load_knowledge
 
-# -----------------------------
-# 🩺 Page Config
-# -----------------------------
 st.set_page_config(
     page_title="Disease Symptom Predictor",
     page_icon="🩺",
     layout="centered"
 )
 
-# -----------------------------
-# 🎨 Custom Background Styling
-# -----------------------------
-# 🎨 Custom Background Styling
+# Custom Background Styling
 st.markdown("""
     <style>
     /* 🌫 Dark Transparent Overlay Background */
@@ -38,20 +32,20 @@ st.markdown("""
         color: white !important;
     }
 
-    /* 🧠 Headings */
+    /* Headings */
     h1, h2, h3, h4, h5, h6 {
         color: white !important;
         font-weight: 700 !important;
         text-shadow: 0 0 10px rgba(0,0,0,0.7);
     }
 
-    /* 🧾 General text */
+    /* General text */
     p, li, label, span, div {
         color: white !important;
         font-size: 1.1rem !important;
     }
 
-    /* 🧩 Input fields transparent dark */
+    /* Input fields transparent dark */
     input, select, textarea {
         background-color: rgba(255, 255, 255, 0.1) !important;
         color: white !important;
@@ -70,7 +64,7 @@ st.markdown("""
         border: 1px solid rgba(255, 255, 255, 0.4) !important;
     }
 
-    /* 🖱 Buttons */
+    /* Buttons */
     div.stButton > button {
         background-color: rgba(255, 255, 255, 0.15);
         color: white;
@@ -88,7 +82,7 @@ st.markdown("""
         box-shadow: 0 4px 8px rgba(0,0,0,0.4);
     }
 
-    /* 📊 Data Table */
+    /* Data Table */
     .stDataFrame {
         background-color: rgba(255,255,255,0.1);
         color: white;
@@ -97,14 +91,14 @@ st.markdown("""
         font-size: 1.05rem;
     }
 
-    /* ⚙ Expander */
+    /* Expander */
     .streamlit-expanderHeader {
         color: white !important;
         font-weight: 600;
         font-size: 1.2rem !important;
     }
 
-    /* 🔹 Divider line */
+    /* Divider line */
     hr, .stMarkdown > hr {
         border: none;
         border-top: 2px solid rgba(255,255,255,0.3);
@@ -112,7 +106,7 @@ st.markdown("""
         margin: 1.2rem auto;
     }
 
-    /* 🧮 Slider label */
+    /* Slider label */
     .stSlider label {
         color: white !important;
         font-weight: 600;
@@ -120,33 +114,24 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-
-
-
-# -----------------------------
-# 🩺 App Title and Description
-# -----------------------------
+# App Title and Description
 st.title("🩺 Disease Symptom Prediction")
 st.caption("Select symptoms to get top predictions, descriptions, and precautions.")
 
-# -----------------------------
-# 📁 Path setup
-# -----------------------------
+
+# Path setup
 here = os.path.dirname(__file__)
 project_root = os.path.abspath(os.path.join(here, os.pardir))
 artifacts_dir = os.path.join(project_root, "artifacts")
 data_dir = os.path.join(project_root, "data")
 
-# -----------------------------
-# 🔍 Load model and data
-# -----------------------------
+# Load model and data
+
 model, le, mlb = load_artifacts(artifacts_dir)
 all_symptoms = sorted(list(mlb.classes_))
 desc_map, prec_map = load_knowledge(data_dir)
 
-# -----------------------------
-# 💡 How to use section
-# -----------------------------
+# How to use section
 with st.expander("💡 How to use", expanded=False):
     st.markdown("""
     - Use the *dropdown* to pick one or more symptoms.  
@@ -155,15 +140,11 @@ with st.expander("💡 How to use", expanded=False):
     - You’ll also see a short *description* and *precautions* for each predicted disease.
     """)
 
-# -----------------------------
-# 🧩 User inputs
-# -----------------------------
+# User inputs
 selected = st.multiselect("🦠 Choose symptoms:", options=all_symptoms)
 topk = st.slider("🔢 Top-K predictions", min_value=1, max_value=10, value=3)
 
-# -----------------------------
-# 🚀 Prediction
-# -----------------------------
+# Prediction
 if st.button("🚀 Predict"):
     if not selected:
         st.warning("⚠️ Please select at least one symptom.")
